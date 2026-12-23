@@ -47,6 +47,19 @@
   overflow: hidden;
 }
 
+.snowbank {
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(24px, 4vw, 54px);
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  background: linear-gradient(#fffdf8, #e1eaf1);
+  mask-image:
+    radial-gradient(ellipse 37% 82% at 9% 100%, #000 98%, transparent),
+    radial-gradient(ellipse 38% 63% at 48% 100%, #000 98%, transparent),
+    radial-gradient(ellipse 41% 93% at 94% 100%, #000 98%, transparent);
+}
+
 .flake {
   position: absolute;
   top: var(--flake-y);
@@ -136,6 +149,10 @@
   }
 
   .snowToggle {
+    display: none;
+  }
+
+  .snowbank {
     display: none;
   }
 }

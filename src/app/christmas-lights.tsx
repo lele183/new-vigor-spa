@@ -14,6 +14,7 @@ import { useReducedMotion } from "./reduced-motion";
 const startsAt = Date.parse("2026-12-22T00:00:00-05:00");
 const endsAt = Date.parse("2026-12-27T00:00:00-05:00");
 const maxTimeout = 2_147_483_647;
+const accumulationDuration = 10_000;
 
 function getSnapshot() {
   const now = Date.now();
@@ -81,17 +82,44 @@ function flakeOpacity(index: number) {
 
 function Snowfall({ paused }: { paused: boolean }) {
   const snowRef = useRef<HTMLDivElement>(null);
+  const snowbankRef = useRef<HTMLDivElement>(null);
   const elapsed = useRef(0);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    const snowbank = snowbankRef.current;
+    if (!snowbank || snowbank.hidden) return;
+
+    const listeners = new AbortController();
+    const options = { passive: true, signal: listeners.signal };
+    const dismiss = () => {
+      snowbank.hidden = true;
+      listeners.abort();
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && (event.deltaX !== 0 || event.deltaY !== 0)) {
+        dismiss();
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, options);
+    window.addEventListener("scroll", dismiss, options);
+
+    return () => listeners.abort();
+  }, []);
+
+  useEffect(() => {
     const container = snowRef.current;
-    if (!container || reducedMotion) return;
+    const snowbank = snowbankRef.current;
+    if (!container || !snowbank || reducedMotion) return;
     const snow = container;
+    const bank = snowbank;
 
     const flakes = Array.from(snow.children) as HTMLElement[];
     const mobile = window.matchMedia("(max-width: 639px)");
     let height = snow.clientHeight;
+    let accumulation = 0;
     let inView = true;
     let pageActive = true;
     let frame: number | undefined;
@@ -133,6 +161,10 @@ function Snowfall({ paused }: { paused: boolean }) {
       }
       lastTimestamp = timestamp;
       paint();
+      if (!bank.hidden && accumulation < 1) {
+        accumulation = Math.min(1, elapsed.current / accumulationDuration);
+        bank.style.transform = `scaleY(${accumulation})`;
+      }
       frame = window.requestAnimationFrame(tick);
     }
 
@@ -187,20 +219,23 @@ function Snowfall({ paused }: { paused: boolean }) {
   }, [paused, reducedMotion]);
 
   return (
-    <div ref={snowRef} className={styles.snow} data-paused={paused}>
-      {snowflakes.map(([left, phase, size], index) => (
-        <span
-          key={left}
-          className={styles.flake}
-          style={{
-            "--flake-x": `${left}%`,
-            "--flake-y": `${phase}%`,
-            "--flake-size": `${size}px`,
-            "--flake-opacity": flakeOpacity(index),
-          } as CSSProperties}
-        />
-      ))}
-    </div>
+    <>
+      <div ref={snowRef} className={styles.snow} data-paused={paused}>
+        {snowflakes.map(([left, phase, size], index) => (
+          <span
+            key={left}
+            className={styles.flake}
+            style={{
+              "--flake-x": `${left}%`,
+              "--flake-y": `${phase}%`,
+              "--flake-size": `${size}px`,
+              "--flake-opacity": flakeOpacity(index),
+            } as CSSProperties}
+          />
+        ))}
+      </div>
+      <div ref={snowbankRef} className={styles.snowbank} />
+    </>
   );
 }
 
