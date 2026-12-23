@@ -5,6 +5,7 @@ import { ReviewsCarousel, type ReviewCardData } from "./reviews-carousel";
 import { GalleryGrid, type GalleryPhoto } from "./gallery-grid";
 import { ScrollReveal } from "./scroll-reveal";
 import { Navbar } from "./navbar";
+import { ChristmasButtonBow, ChristmasLights } from "./christmas-lights";
 import { Footer } from "./footer";
 import { UpdatesPreview } from "./updates-preview";
 import {
@@ -228,6 +229,7 @@ function Hero() {
         className="absolute inset-0 size-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
+      <ChristmasLights />
       <div className="relative z-10 mx-auto max-w-3xl px-6 text-center">
         <h1 className="mb-6 font-serif text-5xl leading-tight text-white md:text-7xl">
           Your Escape from Stress
@@ -235,7 +237,8 @@ function Hero() {
         <p className="mb-10 text-lg text-gray-300 md:text-xl">
           A peaceful place to relax and recharge.
         </p>
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <div className="relative flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <ChristmasButtonBow />
           <a
             href={PHONE_URL}
             className="inline-flex min-h-12 items-center rounded-full bg-accent px-8 py-4 text-sm font-semibold tracking-wide text-white transition-colors hover:bg-accent-hover"

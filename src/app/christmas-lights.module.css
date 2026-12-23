@@ -1,0 +1,174 @@
+.decorations {
+  position: absolute;
+  inset: 5rem 0 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.garland {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(42px, 7vw, 106px);
+  background: url("/images/christmas-garland.webp") center top / auto 100% repeat-x;
+}
+
+.swag {
+  position: absolute;
+  top: clamp(19px, 3vw, 48px);
+  width: clamp(34px, 9.5vw, 138px);
+  height: min(50%, 425px);
+  background: url("/images/christmas-swag.webp") center top / contain no-repeat;
+}
+
+.left {
+  left: clamp(0px, 1.5vw, 24px);
+}
+
+.right {
+  right: clamp(0px, 1.5vw, 24px);
+  transform: scaleX(-1);
+}
+
+.bow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(58px, 10vw, 152px);
+  aspect-ratio: 1.06;
+  transform: translateX(-50%);
+  background: url("/images/christmas-bow.webp") center / contain no-repeat;
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.flake {
+  position: absolute;
+  top: var(--flake-y);
+  left: var(--flake-x);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: #fff7e8;
+  box-shadow: 0 0 3px rgb(255 237 202 / 60%);
+  opacity: var(--flake-opacity);
+}
+
+.flake:nth-child(5n) {
+  width: 17px;
+  height: 17px;
+  background: none;
+  box-shadow: none;
+  color: #fff7e8;
+  font: 17px/1 Arial, sans-serif;
+}
+
+.flake:nth-child(5n)::before {
+  content: "\2744\fe0e";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snow[data-animated="true"] .flake {
+    top: 0;
+  }
+}
+
+.snowToggle {
+  position: absolute;
+  z-index: 11;
+  right: 1rem;
+  bottom: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(18 12 10 / 78%);
+  color: #fff7e8;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.snowToggle:hover {
+  background: #211714;
+}
+
+.buttonBow {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  width: 34px;
+  height: 30px;
+  transform: translateX(-50%);
+  background: url("/images/christmas-bow.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.buttonBow::before,
+.buttonBow::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: clamp(28px, 8vw, 88px);
+  height: 12px;
+  border-bottom: 2px solid #a32730;
+  border-radius: 0 0 60% 50%;
+  box-shadow: 0 1px 0 #d7ab66;
+}
+
+.buttonBow::before {
+  right: 92%;
+  transform: rotate(-7deg);
+}
+
+.buttonBow::after {
+  left: 92%;
+  transform: rotate(7deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flake {
+    transform: none !important;
+    opacity: var(--flake-opacity) !important;
+  }
+
+  .snowToggle {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .swag {
+    width: 34px;
+    top: 22px;
+    left: 0;
+  }
+
+  .right {
+    left: auto;
+    right: 0;
+  }
+
+  .flake:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (max-height: 560px) {
+  .garland {
+    height: 40px;
+  }
+
+  .swag {
+    width: 34px;
+    top: 18px;
+    max-height: 36%;
+  }
+
+  .bow {
+    width: 54px;
+  }
+}
